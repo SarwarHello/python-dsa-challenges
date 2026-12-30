@@ -4,10 +4,10 @@ from itertools import combinations_with_replacement
 
 import pytest
 
-from dsa_challenges.search import binary_search_iterative
+from dsa_challenges.search import binary_search_iterative, binary_search_recursive
 
 
-@pytest.fixture(params=[binary_search_iterative])
+@pytest.fixture(params=[binary_search_iterative, binary_search_recursive])
 def search(request):
     return request.param
 
@@ -40,3 +40,17 @@ def test_against_linear_scan(search):
             for target in range(-3, 4):
                 expected = next((i for i, v in enumerate(values) if v == target), None)
                 assert search(values, target) == expected
+
+
+def test_large_duplicate_run_has_logarithmic_reads(search):
+    class CountedList(list):
+        reads = 0
+
+        def __getitem__(self, index):
+            assert isinstance(index, int), "avoid copying slices"
+            self.reads += 1
+            return super().__getitem__(index)
+
+    values = CountedList([1] * 65536)
+    assert search(values, 1) == 0
+    assert values.reads <= len(values).bit_length() + 1
