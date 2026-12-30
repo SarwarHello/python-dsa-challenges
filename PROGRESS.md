@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 25 November 2026 (Europe/London).
+Last updated: 30 December 2026 (Europe/London).
 Local repository: E:\python-dsa-challenges.
 
 ## Day 8 - complete implementation
@@ -35,6 +35,14 @@ Local repository: E:\python-dsa-challenges.
 - Original target date preserved; no backdating. Publication and actual remote CI
   results are recorded in the central workspace log after pushing.
 
+## Day 10 - Binary search (30 December 2026)
+
+- 32cbef6 added iterative first-match lookup. 3824e9e added the recursive version
+  and an indexed-read bound for long duplicate runs.
+- Both assume sorted input. The guide and CI demo compare with a linear scan.
+- 26 new cases bring the suite to 94 passing tests. Ruff checks passed.
+- The central progress log records the final documentation commit and CI outcome.
+
 ## Next step
 
-Day 10: binary search, when instructed.
+Day 11 covers sorting and recursion.

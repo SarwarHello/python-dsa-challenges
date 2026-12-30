@@ -24,3 +24,4 @@ jobs:
       - run: python -m ruff format --check .
       - run: python 08_arrays_two_pointers/examples.py
       - run: python 09_hash_maps_frequencies/examples.py
+      - run: python 10_binary_search/examples.py

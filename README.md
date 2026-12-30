@@ -49,8 +49,8 @@ a new list. Both reject unsorted input and run in O(n), including validation.
 Pair search uses O(1) extra space; squares needs O(n) result space. Arithmetic costs
 for large integers and nonconstant indexing may change these simple bounds.
 
-68 tests include exhaustive small-input comparisons with independent reference
-solutions. CI runs tests, lint, formatting and both examples on Python 3.12.
+94 tests include exhaustive small-input comparisons with independent reference
+solutions. CI runs tests, lint, formatting and all three examples on Python 3.12.
 See [ROADMAP.md](ROADMAP.md) and [PROGRESS.md](PROGRESS.md) for actual work and next steps.
 
 ## Day 9: hash maps and frequency counting
@@ -64,3 +64,9 @@ collision behaviour and expected versus worst-case complexity.
 ```
 
 Expected output: pair indices (1, 3), unique index 1, intersection [2, 1, 2].
+
+## Day 10 - Binary search
+
+[Trace both searches](10_binary_search/README.md) to see how they find the first
+duplicate in sorted input. Compare the results with a linear scan by running
+`python 10_binary_search/examples.py` in the activated environment.
